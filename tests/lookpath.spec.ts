@@ -7,6 +7,14 @@ describe('lookpath', () => {
 
     const isWindows = process.platform === 'win32';
 
+    it('skips directories and empty commands', async () => {
+        const dir = path.join(__dirname, 'data');
+        const env = { [isWindows ? 'Path' : 'PATH']: dir };
+        expect(await lookpath('', { env })).toBeUndefined();
+        expect(await lookpath('bin', { env })).toBeUndefined();
+        expect(await lookpath(path.join(dir, 'bin'), { env })).toBeUndefined();
+    });
+
     beforeAll(async () => {
         await fs.chmod(path.join('.', 'tests', 'data', 'bin', 'goodbye_world'), 0o644);
     });

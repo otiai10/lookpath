@@ -23,7 +23,7 @@ const isFilepath = (cmd: string): string | undefined => {
 const access = async (fpath: string): Promise<string | undefined> => {
     try {
         await fs.promises.access(fpath, fs.constants.X_OK);
-        return fpath;
+        return (await fs.promises.stat(fpath)).isFile() ? fpath : undefined;
     } catch {
         return undefined;
     }
@@ -64,6 +64,7 @@ const getDirsToWalkThrough = (opt: LookPathOption): string[] => {
  */
 export async function lookpath(command: string, opt: LookPathOption = {}): Promise<string | undefined> {
 
+    if (!command) return undefined;
     const directpath = isFilepath(command);
     if (directpath) return isExecutable(directpath, opt);
 
