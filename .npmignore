@@ -1,9 +1,0 @@
-.vscode
-.circleci
-.eslintrc.yml
-.github
-.gitignore
-tests
-coverage
-node_modules
-tsconfig.json
