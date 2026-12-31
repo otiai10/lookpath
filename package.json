@@ -3,13 +3,17 @@
   "version": "1.2.2",
   "description": "The minimum and most straightforward way to check if command exists and where the executable is.",
   "engines": {
-    "npm": ">=6.13.4"
+    "node": ">=22"
   },
   "main": "./lib/index.js",
   "bin": {
     "lookpath": "bin/lookpath.js"
   },
   "types": "./lib/index.d.ts",
+  "files": [
+    "lib",
+    "bin"
+  ],
   "scripts": {
     "build": "rm -rf ./lib && tsc",
     "lint": "eslint ./src ./tests",
