@@ -72,6 +72,7 @@ It exits with status 1 and prints `Not found: <command>` to stderr if the comman
 
 - I don't want to spawn `child_process` in order to kick `which`, `where`, `whereis`, or `command -v`.
     - [node.js - Node - check existence of command in path - Stack Overflow](https://stackoverflow.com/questions/34953168/node-check-existence-of-command-in-path/)
+    - [Node.js: Check if a command exists - Gist](https://gist.github.com/jmpinit/7a3aa580efffdef50fa9f0dd3d068d6f)
     - [mathisonian/command-exists: node module to check if a command-line command exists - GitHub](https://github.com/mathisonian/command-exists)
 - then I checked Go implementation of [`exec.LookPath`](https://pkg.go.dev/os/exec#LookPath).
     - [src/os/exec/lp_unix.go - The Go Programming Language](https://go.dev/src/os/exec/lp_unix.go)
